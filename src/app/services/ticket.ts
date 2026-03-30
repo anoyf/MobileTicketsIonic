@@ -6,12 +6,12 @@ export interface Ticket {
   dataEmissao: Date;
   dataAtendimento?: Date;
   guiche?: number;
-  tempoAtendimento?: number; 
+  tempoAtendimento?: number;
   status: 'Aguardando' | 'Atendido' | 'Descartado';
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TicketService {
   private todasSenhas: Ticket[] = [];
@@ -24,9 +24,9 @@ export class TicketService {
   constructor() {}
 
   private isExpedienteAberto(): boolean {
-   // const horaAtual = new Date().getHours(); 
-   //return horaAtual >= 7 && horaAtual < 17;
-  return true; // para testar fora do horário
+    const horaAtual = new Date().getHours();
+    return horaAtual >= 7 && horaAtual < 17;
+    // return true; // para testar fora do horário
   }
 
   emitirSenha(tipo: 'SP' | 'SG' | 'SE'): Ticket | null {
@@ -43,13 +43,13 @@ export class TicketService {
       numero: `${dataFormatada}-${tipo}${sq}`,
       tipo,
       dataEmissao: hoje,
-      status: 'Aguardando'
+      status: 'Aguardando',
     };
 
     if (Math.random() <= 0.05) {
       novaSenha.status = 'Descartado';
       this.todasSenhas.push(novaSenha);
-      return novaSenha; 
+      return novaSenha;
     }
 
     this.todasSenhas.push(novaSenha);
@@ -82,32 +82,42 @@ export class TicketService {
 
   private gerarTM(tipo: string): number {
     const r = Math.random();
-    if (tipo === 'SP') return 15 + (Math.random() * 10 - 5); 
-    if (tipo === 'SG') return 5 + (Math.random() * 6 - 3);  
-    return r <= 0.95 ? 1 : 5;                               
+    if (tipo === 'SP') return 15 + (Math.random() * 10 - 5);
+    if (tipo === 'SG') return 5 + (Math.random() * 6 - 3);
+    return r <= 0.95 ? 1 : 5;
   }
 
-  getUltimasChamadas() { return this.ultimas5Chamadas; }
+  getUltimasChamadas() {
+    return this.ultimas5Chamadas;
+  }
 
   getRelatorios() {
     return {
       totalEmitidas: this.todasSenhas.length,
-      totalAtendidas: this.todasSenhas.filter(t => t.status === 'Atendido').length,
-      totalDescartadas: this.todasSenhas.filter(t => t.status === 'Descartado').length,
+      totalAtendidas: this.todasSenhas.filter((t) => t.status === 'Atendido')
+        .length,
+      totalDescartadas: this.todasSenhas.filter(
+        (t) => t.status === 'Descartado',
+      ).length,
       porPrioridadeEmitidas: {
-        SP: this.todasSenhas.filter(t => t.tipo === 'SP').length,
-        SG: this.todasSenhas.filter(t => t.tipo === 'SG').length,
-        SE: this.todasSenhas.filter(t => t.tipo === 'SE').length,
+        SP: this.todasSenhas.filter((t) => t.tipo === 'SP').length,
+        SG: this.todasSenhas.filter((t) => t.tipo === 'SG').length,
+        SE: this.todasSenhas.filter((t) => t.tipo === 'SE').length,
       },
-      detalhado: [...this.todasSenhas].reverse(), 
-      tmMedioGlobal: this.calcularTMGlobal()
+      detalhado: [...this.todasSenhas].reverse(),
+      tmMedioGlobal: this.calcularTMGlobal(),
     };
   }
 
   private calcularTMGlobal(): number {
-    const atendidos = this.todasSenhas.filter(t => t.status === 'Atendido' && t.tempoAtendimento);
+    const atendidos = this.todasSenhas.filter(
+      (t) => t.status === 'Atendido' && t.tempoAtendimento,
+    );
     if (atendidos.length === 0) return 0;
-    const soma = atendidos.reduce((acc, t) => acc + (t.tempoAtendimento || 0), 0);
+    const soma = atendidos.reduce(
+      (acc, t) => acc + (t.tempoAtendimento || 0),
+      0,
+    );
     return soma / atendidos.length;
   }
 }
