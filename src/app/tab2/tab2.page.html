@@ -1,17 +1,17 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>Painel de Chamadas (AS)</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+<ion-content class="ion-padding">
+  <h2>Últimas 5 chamadas:</h2>
+  <ion-list>
+    <ion-item *ngFor="let ticket of ticketService.getUltimasChamadas(); let i = index">
+      <ion-label>
+        <h1 *ngIf="i === 0" style="color: red; font-weight: bold; font-size: 2em;">{{ ticket.numero }}</h1>
+        <h2 *ngIf="i !== 0">{{ ticket.numero }}</h2>
+      </ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>

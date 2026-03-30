@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Relatório Gerencial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="relatorio">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Quantitativo Diário</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Total Emitidas:</strong> {{ relatorio.totalEmitidas }}</p>
+        <p><strong>Total Atendidas:</strong> {{ relatorio.totalAtendidas }}</p>
+        <p><strong>Total Descartadas:</strong> {{ relatorio.totalDescartadas }} (5% Aleatório)</p>
+        <p><strong>Tempo Médio Global:</strong> {{ relatorio.tmMedioGlobal | number:'1.1-2' }} min</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Emissões por Prioridade</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>(SP) Prioritárias:</strong> {{ relatorio.porPrioridadeEmitidas.SP }}</p>
+        <p><strong>(SE) Exames:</strong> {{ relatorio.porPrioridadeEmitidas.SE }}</p>
+        <p><strong>(SG) Gerais:</strong> {{ relatorio.porPrioridadeEmitidas.SG }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <h2 class="ion-margin-top">Relatório Detalhado</h2>
+    <ion-list>
+      <ion-item *ngFor="let t of relatorio.detalhado">
+        <ion-label>
+          <h2 style="font-weight: bold;">{{ t.numero }}</h2>
+          <p>Status: {{ t.status }}</p>
+          <p>Emitida: {{ t.dataEmissao | date:'HH:mm:ss' }}</p>
+          <p *ngIf="t.dataAtendimento">Atendida: {{ t.dataAtendimento | date:'HH:mm:ss' }} - Guichê: {{ t.guiche }}</p>
+          <p *ngIf="t.tempoAtendimento">TM Estimado: {{ t.tempoAtendimento | number:'1.1-2' }} min</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

@@ -35,3 +35,90 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+ion-content {
+  --background: #f9fafc;
+  font-family: "Segoe UI", Roboto, Helvetica, sans-serif;
+}
+
+ion-content h1,
+ion-content h2,
+ion-content h3,
+ion-content p,
+ion-content span:not(.senha-principal) {
+  color: #1f2937 !important;
+}
+
+ion-card {
+  background: #ffffff;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px rgba(149, 157, 165, 0.08) !important;
+  border: none !important;
+  margin: 20px;
+}
+
+ion-card-title {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 1.3em;
+}
+
+ion-button {
+  --border-radius: 16px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  margin: 12px 20px;
+  --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+ion-list {
+  background: transparent !important;
+}
+
+ion-item {
+  --background: #ffffff;
+  --border-color: transparent;
+  --border-radius: 16px;
+  margin: 10px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+ion-toolbar {
+  --background: #ffffff;
+  --border-color: transparent;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+ion-title {
+  font-weight: 700;
+  color: #7e57c2;
+}
+
+.senha-principal {
+  color: #42a5f5 !important;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(66, 165, 245, 0.3);
+}
+
+ion-item h1 {
+  color: #42a5f5 !important;
+  text-shadow: 0 0 10px rgba(66, 165, 245, 0.3);
+}
+
+ion-button.button-main-cyber {
+  --background: #42a5f5;
+  --color: #ffffff;
+}
+
+ion-button.button-secondary-cyber {
+  --background: #7e57c2;
+  --color: #ffffff;
+}
+
+ion-tab-bar ion-icon {
+  color: #7e57c2;
+}
+ion-tab-button.tab-selected ion-icon {
+  color: #42a5f5;
+}

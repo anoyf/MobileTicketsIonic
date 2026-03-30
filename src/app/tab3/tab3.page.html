@@ -1,17 +1,32 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    <ion-title>Guichê de Atendimento (AA)</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Seu Número de Guichê</ion-label>
+    <ion-input type="number" [(ngModel)]="guicheId"></ion-input>
+  </ion-item>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ion-card *ngIf="ticketAtual">
+    <ion-card-header>
+      <ion-card-title>Atendendo Agora</ion-card-title>
+    </ion-card-header>
+    <ion-card-content style="text-align: center;">
+      <h1 style="font-size: 2.5em; color: green; font-weight: bold;">{{ ticketAtual.numero }}</h1>
+      <p>Tempo de retenção estimado: <strong>{{ ticketAtual.tempoAtendimento | number:'1.1-1' }} min</strong></p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="!ticketAtual">
+    <ion-card-content style="text-align: center;">
+      <h1>Livre</h1>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" color="success" (click)="chamarProximo()" class="ion-margin-top">
+    Chamar Próximo da Fila
+  </ion-button>
 </ion-content>
