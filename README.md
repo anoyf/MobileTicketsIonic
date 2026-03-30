@@ -23,6 +23,7 @@ Caso a correção deste projeto esteja sendo realizada fora deste horário e voc
   private isExpedienteAberto(): boolean {
     return true; // Libera o sistema para testes em qualquer horário
   }
+```
 
 ## 📸 Telas do Sistema
 
